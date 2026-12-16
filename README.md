@@ -41,6 +41,8 @@ Interaction inspiration: [Skydive](https://community.openai.com/t/meet-skydive-u
 
 [Issues](https://github.com/fofc12/luckydive/issues)
 
+---
+
 ## Touch · Lucky Touch Input
 
 [Touch source and guide](https://github.com/fofc12/luckydive/tree/touch#readme) · [Touch for Windows x64](https://github.com/fofc12/luckydive/releases/tag/v0.1.0-alpha.1)

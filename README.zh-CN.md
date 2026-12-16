@@ -41,6 +41,8 @@ LuckyDive 有两个独立产品，按需安装，互不依赖。目前主推 Div
 
 [Issues](https://github.com/fofc12/luckydive/issues)
 
+---
+
 ## Touch · Lucky Touch Input
 
 [Touch 源码与用法](https://github.com/fofc12/luckydive/blob/touch/README.zh-CN.md) · [下载 Touch · Windows x64](https://github.com/fofc12/luckydive/releases/tag/v0.1.0-alpha.1)
