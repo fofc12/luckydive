@@ -1,0 +1,16 @@
+{
+  "name": "luckydive",
+  "version": "0.2.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "description": "Offline Mandarin dictation and Windows shortcuts for DeepSeek Harness",
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.3"
+  },
+  "scripts": {
+    "check": "node check.mjs"
+  }
+}
