@@ -1,6 +1,6 @@
 # Lucky Touch Input
 
-**Touch** 是 LuckyDive 的独立触控键盘。在 Windows 平板上或用手机远控电脑时，可以用它修改提示词、按组合键。想在 DSH 里用普通话输入？看 [Dive](https://github.com/fofc12/luckydive/blob/main/README.zh-CN.md)。两者互不依赖。
+**Touch** 是 LuckyDive 的独立触控键盘。在 Windows 平板上或用手机远控电脑时，可以用它修改提示词、按组合键。想在 DSH 里用普通话输入？看 [Dive](https://github.com/fofc12/luckydive/blob/main/README.zh-CN.md)。Dive 需要 DSH 桌面端，Touch 无需 DSH。
 
 [English](README.md) · [下载 Touch · Windows x64](https://github.com/fofc12/luckydive/releases/tag/v0.1.0-alpha.1) · [反馈问题](https://github.com/fofc12/luckydive/issues)
 

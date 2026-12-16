@@ -1,6 +1,6 @@
 # Lucky Touch Input
 
-**Touch** is LuckyDive’s standalone Windows keyboard. Edit prompts and use shortcuts on a tablet or from a phone connected to your PC. For Mandarin voice input in DSH, see [Dive](https://github.com/fofc12/luckydive/tree/main). Neither product requires the other.
+**Touch** is LuckyDive’s standalone Windows keyboard. Edit prompts and use shortcuts on a tablet or from a phone connected to your PC. For Mandarin voice input in DSH, see [Dive](https://github.com/fofc12/luckydive/tree/main). Dive requires DSH Desktop. Touch runs without it.
 
 [简体中文](README.zh-CN.md) · [Download Touch · Windows x64](https://github.com/fofc12/luckydive/releases/tag/v0.1.0-alpha.1) · [Report a problem](https://github.com/fofc12/luckydive/issues)
 
