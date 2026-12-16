@@ -58,7 +58,7 @@ Interaction inspiration: [Skydive](https://community.openai.com/t/meet-skydive-u
 <details>
 <summary>Author and support</summary>
 
-Author: free2ing (零西) · haoyunmail@qq.com
+Author: free2ing (零西) · haoyun100@foxmail.com
 
 If Dive or Touch has made it easier to talk to your agent, you can buy me a coffee. Thanks for helping me explore new ways to interact with AI.
 
