@@ -1,5 +1,11 @@
 # LuckyDive
 
+> **在不同场景下，怎样让人更自然、更方便地与 AI 智能体交流？**
+>
+> How can we make it easier and more natural for people to communicate with AI agents in different situations?
+
+用手机远程操作电脑时，点几下屏幕可能最顺手；坐在电脑前，直接说出想法或许更快。从触控键盘到语音输入，LuckyDive 一直在探索这个问题。
+
 **把想做的事说给 DSH 听。** 在 Windows 上用普通话起草消息，改好再发。打开计算器直接执行，写便签时才在屏幕底部轻轻问一句。
 
 [English](README.md) · [下载 DSH 插件](https://github.com/fofc12/luckydive/releases/tag/v0.2.0-alpha.1) · [旧版触控键盘](#旧版相册--lucky-touch-input)

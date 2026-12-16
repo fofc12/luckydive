@@ -1,5 +1,11 @@
 # LuckyDive
 
+> **How can we make it easier and more natural for people to communicate with AI agents in different situations?**
+>
+> 在不同场景下，怎样让人更自然、更方便地与 AI 智能体交流？
+
+When you control a PC from your phone, a few taps may be easiest. At your desk, it may be quicker to say what you need. That question connects our original touch keyboard to LuckyDive’s voice input today.
+
 **Speak a draft. Send it when it sounds right.** LuckyDive adds local Mandarin dictation and a handful of Windows actions to [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Desktop.
 
 [简体中文](README.zh-CN.md) · [Download the DSH plugin](https://github.com/fofc12/luckydive/releases/tag/v0.2.0-alpha.1) · [Original touch keyboard](#from-the-archive--lucky-touch-input)
