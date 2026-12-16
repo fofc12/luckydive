@@ -1,0 +1,37 @@
+name: Bug report / 问题反馈
+description: Report a problem with dictation, commands or the keyboard. / 反馈听写、桌面操作或键盘问题。
+body:
+  - type: markdown
+    attributes:
+      value: Remove private text, credentials, hostnames and recordings. / 请勿上传私人文字、密钥、主机名或录音。
+  - type: dropdown
+    id: product
+    attributes:
+      label: Product / 产品
+      options:
+        - Dive (DSH Desktop)
+        - Touch (Lucky Touch Input)
+        - Both / 两者
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment / 环境
+      description: "Windows and LuckyDive versions. Dive: DSH version, tools only or voice. Touch: display scale, resolution, IME and remote client. / Windows 和产品版本；Dive 请注明 DSH 版本和安装方式，Touch 请注明缩放、分辨率、输入法和远控客户端。"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce / 如何复现
+      description: "Dive: say or type? Touch: startup view, layout and native keyboard policy. / Dive 用口述还是打字？Touch 用哪个启动视图、布局和系统键盘策略？"
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual behavior / 预期与实际
+      description: A redacted screenshot is welcome. / 可附已遮去私人信息的截图。
+    validations:
+      required: true

@@ -1,0 +1,27 @@
+name: Share a use case / 聊聊使用场景
+description: When was it awkward to talk to your agent? / 你在哪一步觉得和 Agent 交流不方便？
+body:
+  - type: dropdown
+    id: product
+    attributes:
+      label: Where would this help? / 想改进哪种方式？
+      options:
+        - Dive (voice / 语音)
+        - Touch (touch / 触控)
+        - Both / 两者
+        - Something else / 另一种场景
+    validations:
+      required: true
+  - type: textarea
+    id: situation
+    attributes:
+      label: What were you trying to do? / 当时你想做什么？
+      description: Describe the device and the moment you got stuck. Please omit private information. / 说说设备、场景和不顺手的那一步。请略去私人信息。
+      placeholder: "手机远控电脑看完方案，只想让 Agent 继续，但叫出键盘会遮住最后两行。"
+    validations:
+      required: true
+  - type: textarea
+    id: gesture
+    attributes:
+      label: What would feel natural instead? / 你更希望怎样操作？
+      placeholder: "点一下常用短语，确认内容后自己发送。"

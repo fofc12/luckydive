@@ -3,9 +3,18 @@
 param(
     [switch]$ToolsOnly,
     [switch]$Uninstall,
+    [switch]$EditPhrases,
     [string]$DshHome = $(if ($env:DSH_HOME) { $env:DSH_HOME } else { Join-Path $HOME '.dsh' })
 )
 $ErrorActionPreference = 'Stop'
+if ($EditPhrases) {
+    if ($Uninstall -or $ToolsOnly) { throw '请单独使用 -EditPhrases。' }
+    $python = Join-Path $PSScriptRoot '.venv/Scripts/python.exe'
+    if (!(Test-Path -LiteralPath $python)) { throw '请先安装 Dive。' }
+    & $python -B (Join-Path $PSScriptRoot 'phrases.py')
+    if ($LASTEXITCODE) { throw '无法打开短语文件。' }
+    return
+}
 $patch = Join-Path $DshHome 'profiles/desktop/cordis.patch.yml'
 if (!(Test-Path -LiteralPath $patch -PathType Leaf)) {
     throw "先运行一次 DSH Desktop，退出托盘后重试。未找到 $patch"
@@ -19,13 +28,14 @@ if ($patch -eq (Join-Path $activeHome 'profiles/desktop/cordis.patch.yml') -and
 $begin = '# BEGIN luckydive'
 $end = '# END luckydive'
 $old = [IO.File]::ReadAllText($patch)
+$newline = if ($old.Contains("`r`n")) { "`r`n" } elseif ($old.Contains("`n")) { "`n" } else { [Environment]::NewLine }
 $pattern = '(?ms)^# BEGIN luckydive\r?\n.*?^# END luckydive\r?(\n|\z)'
 $base = [regex]::Replace($old,$pattern,'')
 if ($base.Contains($begin) -or $base.Contains($end) -or $base -match '(?m)^\s*- id: lucky-dive-') {
     throw '配置块已被改写。请先检查 desktop/cordis.patch.yml，避免覆盖已有改动。'
 }
 if ($Uninstall) {
-    $new = if ($old -cne $base -and !$base.Trim()) { "[]`n" } else { $base }
+    $new = if ($old -cne $base -and !$base.Trim()) { "[]$newline" } else { $base }
 } else {
     if ($base -match '(?m)^\s*- id: (honor-pilot|voice-pilot)\s*$') {
         throw '已存在 voice_pilot 工具，请先停用旧版。'
@@ -59,14 +69,20 @@ $begin
     if ($base.Trim() -and $base -notmatch '(?m)^-\s') {
         if ($base -match '(?m)^(?!\s*(?:#|$)).+') { throw '无法识别原有配置结构，未写入。' }
     }
-    $new = $base.TrimEnd() + [Environment]::NewLine + $block + [Environment]::NewLine + $end + [Environment]::NewLine
+    # Leave existing comments, blank lines and line endings untouched.
+    if ($base.Length -and !$base.EndsWith("`n")) { $base += $newline }
+    $new = $base + ($block -replace '\r?\n',$newline) + $newline + $end + $newline
     Push-Location $PSScriptRoot
     try {
         $node = [version](node -p 'process.versions.node')
         if (!(($node.Major -eq 24 -and $node -ge [version]'24.22.3') -or $node -ge [version]'26.13.1')) {
             throw '请使用 Node 24.22.3+ (24.x) 或 26.13.1+。'
         }
-        npm.cmd ci --ignore-scripts --no-audit --no-fund
+        # A different Node installation's npm.cmd can silently select its own node.exe.
+        $npm = (Get-Command npm.cmd -CommandType Application).Source
+        $cli = Join-Path (Split-Path $npm) 'node_modules/npm/bin/npm-cli.js'
+        $flags = @('ci','--ignore-scripts','--no-audit','--no-fund','--prefer-offline')
+        if (Test-Path -LiteralPath $cli) { node $cli @flags } else { & $npm @flags }
         if ($LASTEXITCODE) { throw 'npm 安装失败。' }
         $python = '.\.venv\Scripts\python.exe'
         if (!(Test-Path $python)) {
@@ -77,7 +93,13 @@ $begin
         else { uv pip install --python $python -r requirements.txt }
         if ($LASTEXITCODE) { throw 'Python 依赖安装失败。' }
         if (!$ToolsOnly) {
-            & $python -B -c "from faster_whisper import WhisperModel; WhisperModel('base', device='cpu', compute_type='int8')"
+            # A cached model should work without a round trip to the model hub.
+            & $python -B -c "from faster_whisper import WhisperModel
+from huggingface_hub.utils import LocalEntryNotFoundError
+try:
+    WhisperModel('base', device='cpu', compute_type='int8', local_files_only=True)
+except (LocalEntryNotFoundError, FileNotFoundError, RuntimeError):
+    WhisperModel('base', device='cpu', compute_type='int8')"
             if ($LASTEXITCODE) { throw 'Whisper base 未准备好，未修改 DSH。' }
         }
         node check.mjs
