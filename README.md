@@ -39,7 +39,7 @@ Run `node check.mjs` to check local components. To remove, quit DSH and run `pws
 
 Interaction inspiration: [Skydive](https://community.openai.com/t/meet-skydive-use-your-computer-at-the-speed-of-thought/1431315) · [ThinkFlowLab/openSkydive](https://github.com/ThinkFlowLab/openSkydive) · [Steelman-Labs/open-skydive](https://github.com/Steelman-Labs/open-skydive)
 
-[MIT](LICENSE) · [free2ing（零西）](https://github.com/fofc12) · [Issues](https://github.com/fofc12/luckydive/issues)
+[Issues](https://github.com/fofc12/luckydive/issues)
 
 ## Touch · Lucky Touch Input
 
@@ -50,3 +50,17 @@ Interaction inspiration: [Skydive](https://community.openai.com/t/meet-skydive-u
 | ![Lucky Touch Input main keyboard](assets/lucky-touch-input-main.png) | ![Foldable example: Codex above Lucky Touch Input and the taskbar; AI-replaced conversation](assets/foldable-uu-codex.png) |
 | Everyday layout | Windows 11 test |
 | ![Everyday layout: actual WinForms control rendering at 1280 pixels wide](assets/lucky-touch-input-everyday.png) | ![Alpha.1 Windows 11 acceptance at 1280×752](assets/lucky-touch-input-clean-win11-alpha1.png) |
+
+## License
+
+[MIT](LICENSE)
+
+<details>
+<summary>Author and support</summary>
+
+Author: free2ing (零西) · haoyunmail@qq.com
+
+<img src="assets/support-alipay.png" alt="Support via Alipay" width="120">
+<img src="assets/support-wechat.png" alt="Support via WeChat" width="120">
+
+</details>

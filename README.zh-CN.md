@@ -39,7 +39,7 @@ LuckyDive 有两个独立产品，按需安装，互不依赖。目前主推 Div
 
 交互灵感来自 [Skydive](https://community.openai.com/t/meet-skydive-use-your-computer-at-the-speed-of-thought/1431315) · [ThinkFlowLab/openSkydive](https://github.com/ThinkFlowLab/openSkydive) · [Steelman-Labs/open-skydive](https://github.com/Steelman-Labs/open-skydive)
 
-[MIT](LICENSE) · [free2ing（零西）](https://github.com/fofc12) · [Issues](https://github.com/fofc12/luckydive/issues)
+[Issues](https://github.com/fofc12/luckydive/issues)
 
 ## Touch · Lucky Touch Input
 
@@ -50,3 +50,17 @@ LuckyDive 有两个独立产品，按需安装，互不依赖。目前主推 Div
 | ![Lucky Touch Input 主键盘界面](assets/lucky-touch-input-main.png) | ![折叠屏使用示例：Codex 在上、键盘与任务栏在下；聊天区经 AI 替换](assets/foldable-uu-codex.png) |
 | 常用布局 | Windows 11 实测 |
 | ![常用布局，1280 像素宽的实际控件绘制](assets/lucky-touch-input-everyday.png) | ![Alpha.1 在 Windows 11 上的 1280×752 验收界面](assets/lucky-touch-input-clean-win11-alpha1.png) |
+
+## 许可证
+
+[MIT](LICENSE)
+
+<details>
+<summary>作者与支持</summary>
+
+作者：free2ing（零西） · haoyunmail@qq.com
+
+<img src="assets/support-alipay.png" alt="支付宝支持" width="120">
+<img src="assets/support-wechat.png" alt="微信支持" width="120">
+
+</details>
