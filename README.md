@@ -4,12 +4,12 @@
 >
 > 在不同场景下，怎样让人更自然、更方便地与 AI 智能体交流？
 
-[简体中文](README.zh-CN.md) · [Download Dive](https://github.com/fofc12/luckydive/releases/tag/v0.2.0-alpha.2) · [Touch keyboard](#touch--lucky-touch-input)
+[简体中文](README.zh-CN.md) · [Download Dive (DSH plugin)](https://github.com/fofc12/luckydive/releases/tag/v0.2.0-alpha.2) · [Touch keyboard](#touch--lucky-touch-input)
 
 LuckyDive offers two independent products. Choose either one or use both. Our current focus is Dive.
 
-- **Dive · Speak to your agent.** At your PC, dictate in Mandarin, edit the draft and send it to [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH).
-- **Touch · Put shortcuts under your thumbs.** On a phone or foldable connected to a remote Windows PC, use an on-screen keyboard to move the cursor, edit prompts and enter key combinations.
+- **Dive (DSH plugin)** · Requires [DeepSeek Harness Desktop](https://github.com/deepseek-ai/deepseek-harness) (DSH). Dictate in Mandarin, edit the draft and send it to your agent.
+- **Touch (standalone keyboard)** · No DSH required. On a phone or foldable connected to a remote Windows PC, use an on-screen keyboard to move the cursor, edit prompts and enter key combinations.
 
 ## Dive: one sentence, one key
 

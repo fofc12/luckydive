@@ -4,12 +4,12 @@
 >
 > How can we make it easier and more natural for people to communicate with AI agents in different situations?
 
-[English](README.md) · [下载 Dive 插件](https://github.com/fofc12/luckydive/releases/tag/v0.2.0-alpha.2) · [Touch 触控键盘](#touch--lucky-touch-input)
+[English](README.md) · [下载 Dive（DSH 插件）](https://github.com/fofc12/luckydive/releases/tag/v0.2.0-alpha.2) · [Touch 触控键盘](#touch--lucky-touch-input)
 
 LuckyDive 有两个独立产品，按需安装，互不依赖。目前主推 Dive。
 
-- **Dive · 说给 Agent 听。** 在电脑前，用普通话口述需求，改好文字再发给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）。
-- **Touch · 用手指敲快捷键。** 用手机或折叠屏远控 Windows 时，用屏幕键盘移动光标、修改提示词、按组合键。
+- **Dive（DSH 插件）** · 需先安装 [DeepSeek Harness 桌面端](https://github.com/deepseek-ai/deepseek-harness)（DSH）。用普通话口述需求，改好文字再发给 Agent。
+- **Touch（独立键盘）** · 无需 DSH。 用手机或折叠屏远控 Windows 时，用屏幕键盘移动光标、修改提示词、按组合键。
 
 ## Dive：说一句，按一个键
 
