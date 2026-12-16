@@ -4,12 +4,12 @@
 >
 > 在不同场景下，怎样让人更自然、更方便地与 AI 智能体交流？
 
-[简体中文](README.zh-CN.md) · [Download Dive](https://github.com/fofc12/luckydive/releases/tag/v0.2.0-alpha.2) · [Touch gallery](#from-the-archive--lucky-touch-input)
+[简体中文](README.zh-CN.md) · [Download Dive](https://github.com/fofc12/luckydive/releases/tag/v0.2.0-alpha.2) · [Touch keyboard](#touch--lucky-touch-input)
 
-We’ve tried two approaches:
+LuckyDive offers two independent products. Choose either one or use both. Our current focus is Dive.
 
 - **Dive · Speak to your agent.** At your PC, dictate in Mandarin, edit the draft and send it to [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH).
-- **Touch · Put shortcuts under your thumbs.** On a phone or foldable connected to a remote Windows PC, use an on-screen keyboard to move the cursor, edit prompts and enter key combinations. Available separately.
+- **Touch · Put shortcuts under your thumbs.** On a phone or foldable connected to a remote Windows PC, use an on-screen keyboard to move the cursor, edit prompts and enter key combinations.
 
 ## Dive: one sentence, one key
 
@@ -41,9 +41,9 @@ Interaction inspiration: [Skydive](https://community.openai.com/t/meet-skydive-u
 
 [MIT](LICENSE) · [free2ing（零西）](https://github.com/fofc12) · [Issues](https://github.com/fofc12/luckydive/issues)
 
-## From the archive · Lucky Touch Input
+## Touch · Lucky Touch Input
 
-[Touch source and guide](https://github.com/fofc12/luckydive/tree/legacy-touch#readme) · [Touch for Windows x64](https://github.com/fofc12/luckydive/releases/tag/v0.1.0-alpha.1)
+[Touch source and guide](https://github.com/fofc12/luckydive/tree/touch#readme) · [Touch for Windows x64](https://github.com/fofc12/luckydive/releases/tag/v0.1.0-alpha.1)
 
 | Main keyboard | Foldable remote session (AI-replaced chat) |
 | --- | --- |

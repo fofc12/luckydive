@@ -4,12 +4,12 @@
 >
 > How can we make it easier and more natural for people to communicate with AI agents in different situations?
 
-[English](README.md) · [下载 Dive 插件](https://github.com/fofc12/luckydive/releases/tag/v0.2.0-alpha.2) · [Touch 旧版截图](#旧版相册--lucky-touch-input)
+[English](README.md) · [下载 Dive 插件](https://github.com/fofc12/luckydive/releases/tag/v0.2.0-alpha.2) · [Touch 触控键盘](#touch--lucky-touch-input)
 
-我们试了两种方式：
+LuckyDive 有两个独立产品，按需安装，互不依赖。目前主推 Dive。
 
 - **Dive · 说给 Agent 听。** 在电脑前，用普通话口述需求，改好文字再发给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）。
-- **Touch · 用手指敲快捷键。** 用手机或折叠屏远控 Windows 时，用屏幕键盘移动光标、修改提示词、按组合键。旧版独立下载。
+- **Touch · 用手指敲快捷键。** 用手机或折叠屏远控 Windows 时，用屏幕键盘移动光标、修改提示词、按组合键。
 
 ## Dive：说一句，按一个键
 
@@ -41,9 +41,9 @@
 
 [MIT](LICENSE) · [free2ing（零西）](https://github.com/fofc12) · [Issues](https://github.com/fofc12/luckydive/issues)
 
-## 旧版相册 · Lucky Touch Input
+## Touch · Lucky Touch Input
 
-[旧版源码与用法](https://github.com/fofc12/luckydive/tree/legacy-touch#readme) · [下载旧版 Windows x64](https://github.com/fofc12/luckydive/releases/tag/v0.1.0-alpha.1)
+[Touch 源码与用法](https://github.com/fofc12/luckydive/blob/touch/README.zh-CN.md) · [下载 Touch · Windows x64](https://github.com/fofc12/luckydive/releases/tag/v0.1.0-alpha.1)
 
 | 主键盘 | 折叠屏远控（对话经 AI 替换） |
 | --- | --- |
