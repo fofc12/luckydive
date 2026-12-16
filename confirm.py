@@ -126,7 +126,7 @@ def confirm(title, detail):
         canvas.tag_bind(tag, "<Leave>", lambda _: highlight(False))
         canvas.tag_bind(tag, "<ButtonRelease-1>", lambda _: finish(yes))
 
-    button(width - 166, width - 89, "取消", "Esc", False)
+    button(width - 155, width - 89, "取消", "N", False)
     button(width - 80, width - 14, "确认", "Y", True)
 
     def key(e):
