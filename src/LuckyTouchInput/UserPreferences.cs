@@ -4,6 +4,8 @@ using System.IO;
 
 namespace Lucky.TouchInput
 {
+    internal enum StartupView { Dock, Tray, Keyboard }
+
     internal sealed class UserPreferences
     {
         internal static readonly string ConfigDirectory = Path.Combine(
@@ -19,6 +21,8 @@ namespace Lucky.TouchInput
         internal int FollowHeight = 42;
         internal int FloatingHeight = 34;
         internal int LeftGap;
+        internal StartupView StartView = StartupView.Dock;
+        internal bool DockLeft;
         internal bool CollapseAfterEnter;
         internal bool SuppressNativeKeyboard;
         internal KeyboardLayout Layout = KeyboardLayout.Standard;
@@ -52,7 +56,8 @@ namespace Lucky.TouchInput
                 }
             }
             catch (Exception exception) { Diagnostics.Report("settings.load", exception); }
-            return new UserPreferences();
+            // Fresh installs never resize the foreground window. Preserve saved modes.
+            return new UserPreferences { Mode = KeyboardMode.Floating };
         }
 
         internal static UserPreferences Parse(string[] lines, bool legacy)
@@ -101,6 +106,10 @@ namespace Lucky.TouchInput
                     preferences.LeftGap = Math.Clamp(number, 0, 96);
                 else if (key == "CollapseAfterEnter" && Boolean.TryParse(value, out flag))
                     preferences.CollapseAfterEnter = flag;
+                else if (key == "StartView" && Enum.TryParse(value, true, out StartupView view)
+                    && Enum.IsDefined(view)) preferences.StartView = view;
+                else if (key == "DockLeft" && Boolean.TryParse(value, out flag))
+                    preferences.DockLeft = flag;
                 else if (key == "SuppressNativeKeyboard" && Boolean.TryParse(value, out flag))
                     preferences.SuppressNativeKeyboard = flag;
                 else if (key == "LargeKeys" && Boolean.TryParse(value, out flag))
@@ -137,7 +146,8 @@ namespace Lucky.TouchInput
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path)));
                 File.WriteAllLines(temporary, new[] {
-                    "SchemaVersion=2", "Mode=" + Mode,
+                    "SchemaVersion=3", "Mode=" + Mode,
+                    "StartView=" + StartView, "DockLeft=" + DockLeft,
                     "PinnedProcessName=" + PinnedProcessName,
                     "PinnedHeight=" + PinnedHeight.ToString(CultureInfo.InvariantCulture),
                     "FollowHeight=" + FollowHeight.ToString(CultureInfo.InvariantCulture),

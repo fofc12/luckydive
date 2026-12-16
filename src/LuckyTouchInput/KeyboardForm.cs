@@ -19,7 +19,7 @@ namespace Lucky.TouchInput
         private readonly NativeKeyboardGuard nativeKeyboardGuard;
         private readonly string[] sessionVariables = new string[3];
         private TableLayoutPanel root;
-        private Control triggerPanel;
+        private QuickBar triggerPanel;
         private Label title;
         private RoundedButton modeButton;
         private RoundedButton toolsButton;
@@ -40,9 +40,9 @@ namespace Lucky.TouchInput
         private bool waitingForNativeDismissal;
         private bool nativePolicyFailed;
         private bool collapsed;
+        private bool parked;
         private bool advancedSettings;
         private DateTime lastPinnedForegroundUtc = DateTime.MinValue;
-        private DateTime collapseConfirmUntilUtc = DateTime.MinValue;
         private string statusMessage = String.Empty;
         private DateTime statusUntil = DateTime.MinValue;
         private NotifyIcon trayIcon;
@@ -83,6 +83,7 @@ namespace Lucky.TouchInput
             monitor = new Timer();
             monitor.Interval = 125;
             monitor.Tick += delegate { RefreshState(); };
+            if (startRuntime) ApplyStartupView();
             if (startRuntime) Shown += delegate { RefreshState(); monitor.Start(); };
             FormClosing += delegate {
                 monitor.Stop();
@@ -90,6 +91,26 @@ namespace Lucky.TouchInput
                 if (nativeKeyboardGuard != null) nativeKeyboardGuard.Dispose();
                 if (trayIcon != null) trayIcon.Dispose();
             };
+        }
+
+        internal void ApplyStartupView()
+        {
+            if (preferences.StartView == StartupView.Keyboard) return;
+            StartPosition = FormStartPosition.Manual;
+            CollapseKeyboard();
+            if (preferences.StartView == StartupView.Tray) HideToTray();
+        }
+
+        protected override void SetVisibleCore(bool value)
+        {
+            if (parked && value)
+            {
+                // Application.Run wants to show its main form. Keep it discoverable for
+                // a second launch, but avoid a visible flash or starting the monitor.
+                if (!IsHandleCreated) CreateHandle();
+                return;
+            }
+            base.SetVisibleCore(value);
         }
 
         protected override void WndProc(ref Message message)
@@ -131,15 +152,8 @@ namespace Lucky.TouchInput
                 root.RowStyles.Add(new RowStyle(SizeType.Percent, 20));
             Controls.Add(root);
 
-            var trigger = new Panel();
-            trigger.Dock = DockStyle.Fill;
-            trigger.Padding = new Padding(8);
-            trigger.BackColor = BackColor;
-            var triggerButton = ActionButton("⌨  打开键盘", delegate { ExpandKeyboard(); });
-            triggerButton.Dock = DockStyle.Fill;
-            trigger.Controls.Add(triggerButton);
-            trigger.Visible = false;
-            triggerPanel = trigger;
+            triggerPanel = new QuickBar(ShowKeyboard, HideToTray, InsertQuickPhrase,
+                PositionKeyboard, Phrases.FilePath) { Visible = false };
             Controls.Add(triggerPanel);
             root.BringToFront();
 
@@ -174,7 +188,7 @@ namespace Lucky.TouchInput
             toolbar.Controls.Add(variablesButton, 3, 0);
             toolbar.Controls.Add(promptsButton, 4, 0);
             toolbar.Controls.Add(settingsButton, 5, 0);
-            toolbar.Controls.Add(ActionButton("—", delegate { RequestCollapse(); }), 6, 0);
+            toolbar.Controls.Add(ActionButton("—", delegate { CollapseKeyboard(); }), 6, 0);
             toolbar.Controls.Add(ActionButton("×", delegate { Close(); }), 7, 0);
             root.Controls.Add(toolbar, 0, 0);
 
@@ -237,7 +251,41 @@ namespace Lucky.TouchInput
         {
             var menu = new ContextMenuStrip();
             menu.Items.Add("显示键盘", null, delegate { ShowKeyboard(); });
-            menu.Items.Add("收起键盘", null, delegate { CollapseKeyboard(); });
+            menu.Items.Add("显示轻条", null, delegate { ShowDock(); });
+            menu.Items.Add("隐藏到托盘", null, delegate { HideToTray(); });
+            var start = new ToolStripMenuItem("启动时");
+            foreach (var (view, label) in new[] {
+                (StartupView.Dock, "显示轻条"), (StartupView.Tray, "仅驻留托盘"),
+                (StartupView.Keyboard, "展开键盘") })
+            {
+                var item = new ToolStripMenuItem(label) { Checked = preferences.StartView == view };
+                item.Click += delegate {
+                    preferences.StartView = view;
+                    foreach (ToolStripMenuItem option in start.DropDownItems) option.Checked = option == item;
+                    preferences.Save();
+                };
+                start.DropDownItems.Add(item);
+            }
+            menu.Items.Add(start);
+            var left = new ToolStripMenuItem("轻条靠左") {
+                CheckOnClick = true, Checked = preferences.DockLeft
+            };
+            left.CheckedChanged += delegate {
+                preferences.DockLeft = left.Checked;
+                preferences.Save();
+                if (collapsed) PositionKeyboard();
+            };
+            menu.Items.Add(left);
+            menu.Items.Add("编辑短语…", null, delegate {
+                triggerPanel.ResetBar();
+                try { Phrases.OpenEditor(); }
+                catch (Exception error)
+                {
+                    Diagnostics.Report("phrases.open", error);
+                    trayIcon.ShowBalloonTip(3000, "Touch", "无法打开短语文件，请检查本地文件夹权限。", ToolTipIcon.Warning);
+                }
+            });
+            menu.Items.Add(new ToolStripSeparator());
             nativePolicyMenu = new ToolStripMenuItem(NativePolicyLabel(), null, delegate { ToggleNativePolicy(); });
             menu.Items.Add(nativePolicyMenu);
             menu.Items.Add("Windows 触摸键盘设置", null, delegate { OpenTouchKeyboardSettings(); });
@@ -249,21 +297,63 @@ namespace Lucky.TouchInput
             trayIcon.Icon = Icon;
             trayIcon.ContextMenuStrip = menu;
             trayIcon.Visible = true;
+            trayIcon.MouseClick += (_, e) => {
+                if (parked && e.Button == MouseButtons.Left) ShowDock();
+            };
             trayIcon.DoubleClick += delegate { ShowKeyboard(); };
+        }
+
+        internal void ShowDock()
+        {
+            parked = false;
+            CollapseKeyboard();
+            triggerPanel.ResetBar();
+            ResumeMonitoring();
+        }
+
+        private void ResumeMonitoring()
+        {
+            if (nativeKeyboardGuard == null) { Show(); return; }
+            monitor.Start();
+            RefreshState();
         }
 
         private void ShowKeyboard()
         {
+            parked = false;
             waitingForNativeDismissal = false; // A deliberate reopen may retry Lucky priority.
-            if (preferences.Mode == KeyboardMode.PinnedApplication &&
+            if (nativeKeyboardGuard != null && preferences.Mode == KeyboardMode.PinnedApplication &&
                 Native.FindProcessWindow(preferences.PinnedProcessName) == IntPtr.Zero)
             {
-                preferences.Mode = KeyboardMode.FollowForeground;
+                preferences.Mode = KeyboardMode.Floating;
                 preferences.Save();
-                SetStatus("固定应用已关闭，已恢复跟随前台");
+                SetStatus("固定应用已关闭，已切换到自由悬浮");
             }
             if (collapsed) ExpandKeyboard();
-            RefreshState();
+            ResumeMonitoring();
+        }
+
+        private void HideToTray()
+        {
+            CollapseKeyboard();
+            parked = true;
+            triggerPanel.ResetBar();
+            Hide();
+            targetWindow = IntPtr.Zero;
+            if (trayIcon != null) trayIcon.Text = "Lucky Touch Input · 单击显示轻条";
+            if (!nativePolicyFailed) monitor.Stop();
+        }
+
+        private void InsertQuickPhrase(string text)
+        {
+            // Unlike the full keyboard, never switch windows to insert a quick phrase.
+            if (targetWindow == IntPtr.Zero || Native.GetForegroundWindow() != targetWindow ||
+                Native.IsSystemSurface(targetWindow) || !Native.Text(text))
+            {
+                triggerPanel.ShowHint("请先点选输入框");
+                return;
+            }
+            triggerPanel.ResetBar();
         }
 
         private Control BuildNumberRow()
@@ -536,6 +626,11 @@ namespace Lucky.TouchInput
 
         private void RefreshState()
         {
+            if (parked)
+            {
+                if (ApplyNativeGuard(false)) monitor.Stop();
+                return;
+            }
             if (nativeKeyboardGuard != null) nativeKeyboardGuard.OwnerWindow = Handle;
             IntPtr resolved = ResolveTargetWindow();
             if (resolved == IntPtr.Zero || Native.IsIconic(resolved))
@@ -553,6 +648,7 @@ namespace Lucky.TouchInput
                 ClearModifiers();
                 RestoreTargetWindow();
                 targetWindow = resolved;
+                if (collapsed) triggerPanel.ResetBar();
             }
             PositionKeyboard();
             Rectangle work = Screen.FromHandle(targetWindow).WorkingArea;
@@ -581,7 +677,9 @@ namespace Lucky.TouchInput
             if (!Visible) Show();
             if (!collapsed && preferences.Mode != KeyboardMode.Floating)
                 ForceTargetWindow();
-            UpdateToolbar();
+            if (!collapsed) UpdateToolbar();
+            else if (trayIcon != null && trayIcon.Text != "Lucky Touch Input · 轻条")
+                trayIcon.Text = "Lucky Touch Input · 轻条";
         }
 
         private bool ApplyNativeGuard(bool suppress)
@@ -653,11 +751,13 @@ namespace Lucky.TouchInput
             Rectangle work = screen.WorkingArea;
             if (collapsed)
             {
-                int triggerWidth = Math.Min(440, Math.Max(300, work.Width / 9));
-                int triggerHeight = Math.Min(120, Math.Max(88, work.Height / 20));
-                Rectangle triggerBounds = new Rectangle(work.Right - triggerWidth,
-                    work.Bottom - triggerHeight, triggerWidth, triggerHeight);
-                if (Bounds != triggerBounds) Bounds = triggerBounds;
+                Rectangle desiredDock = LayoutPolicy.DockBounds(work, DeviceDpi,
+                    triggerPanel.PhraseCount, preferences.DockLeft);
+                if (Bounds != desiredDock || Region == null)
+                {
+                    Bounds = desiredDock;
+                    Region = QuickBar.WindowShape(Size);
+                }
                 return;
             }
             Rectangle desired = LayoutPolicy.KeyboardBounds(work, preferences.Mode,
@@ -829,7 +929,7 @@ namespace Lucky.TouchInput
             preferences.CollapseAfterEnter = !preferences.CollapseAfterEnter;
             preferences.Save();
             SetStatus(preferences.CollapseAfterEnter
-                ? "回车后收起为右下角触发按钮" : "回车后保持键盘常驻");
+                ? "回车后收起为轻条" : "回车后保持键盘常驻");
             ReplaceAuxiliaryRow();
         }
 
@@ -890,24 +990,12 @@ namespace Lucky.TouchInput
             ReplaceAuxiliaryRow();
         }
 
-        private void RequestCollapse()
-        {
-            if (DateTime.UtcNow <= collapseConfirmUntilUtc)
-            {
-                collapseConfirmUntilUtc = DateTime.MinValue;
-                CollapseKeyboard();
-                return;
-            }
-            collapseConfirmUntilUtc = DateTime.UtcNow.AddSeconds(2);
-            SetStatus("再点一次“—”收起键盘");
-        }
-
         private void CollapseKeyboard()
         {
             if (collapsed) return;
             ApplyNativeGuard(false);
             ClearModifiers();
-            collapseConfirmUntilUtc = DateTime.MinValue;
+            monitor.Interval = 400;
             RestoreTargetWindow();
             collapsed = true;
             root.Visible = false;
@@ -920,11 +1008,13 @@ namespace Lucky.TouchInput
         {
             if (!collapsed) return;
             collapsed = false;
+            monitor.Interval = 125;
+            Region = null;
+            triggerPanel.ResetBar();
             triggerPanel.Visible = false;
             root.Visible = true;
             root.BringToFront();
-            if (nativeKeyboardGuard != null) RefreshState();
-            else PositionKeyboard();
+            PositionKeyboard();
         }
 
         private void ToggleDoublePinyin()

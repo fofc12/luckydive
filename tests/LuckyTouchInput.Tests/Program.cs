@@ -95,6 +95,7 @@ internal static partial class Program
 
         string settingsBefore = File.Exists(UserPreferences.ConfigPath) ? File.ReadAllText(UserPreferences.ConfigPath) : null;
         string leaseBefore = File.Exists(UserPreferences.NativeKeyboardLeasePath) ? File.ReadAllText(UserPreferences.NativeKeyboardLeasePath) : null;
+        CheckQuickBar(args);
         CheckEverydayLayouts(args);
         CheckNativeInterop();
         foreach (Rectangle work in new[] { new Rectangle(0, 0, 1280, 752),

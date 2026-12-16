@@ -5,7 +5,7 @@ Keep changes small, Windows-focused, and testable on real touch or remote-contro
 1. Build with the .NET 10 SDK on Windows 11.
 2. Run `dotnet build LuckyTouchInput.sln -c Release`.
 3. Run `dotnet run --project tests/LuckyTouchInput.Tests -c Release`.
-4. In a disposable interactive Windows account/VM without a keyboard profile, run
+4. In a disposable interactive Windows account/VM without a keyboard profile or custom phrase file, run
    `pwsh -File tests/Invoke-UiAcceptance.ps1`. Never use your daily work account for the full suite.
 5. For UI changes, report the monitor resolution, working area, DPI, mode, and measured window rectangles.
 

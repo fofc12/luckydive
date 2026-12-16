@@ -1,0 +1,44 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1200" height="238" viewBox="0 0 1200 238" role="img" aria-labelledby="title desc">
+  <title id="title">LuckyDive</title>
+  <desc id="desc">One agent. Many ways in. A voice waveform meets the ripples of a fingertip.</desc>
+  <defs>
+    <linearGradient id="sea" x2="1" y2=".3">
+      <stop stop-color="#0b182b"/><stop offset=".58" stop-color="#122344"/><stop offset="1" stop-color="#09323f"/>
+    </linearGradient>
+    <linearGradient id="tide" x1="0" y1="0" x2="1" y2=".35">
+      <stop stop-color="#a4aaff"/><stop offset=".42" stop-color="#81c8ff"/><stop offset="1" stop-color="#75efcc"/>
+    </linearGradient>
+    <linearGradient id="drop" x2=".6" y2="1">
+      <stop stop-color="#b6b6ff"/><stop offset=".5" stop-color="#7ecaff"/><stop offset="1" stop-color="#71edca"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#c6dcff" opacity=".14"/>
+    </pattern>
+    <clipPath id="clip"><rect width="1200" height="238" rx="25"/></clipPath>
+    <path id="current" d="M430 270 C616 260 698 142 808 170 S1014 297 1230 112"/>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="238" fill="url(#sea)"/>
+    <rect x="551" width="649" height="238" fill="url(#dots)"/>
+    <g fill="none" stroke="#79cfea" opacity=".14">
+      <use xlink:href="#current"/><use xlink:href="#current" y="12"/><use xlink:href="#current" y="24"/>
+      <use xlink:href="#current" y="36"/><use xlink:href="#current" y="48"/><use xlink:href="#current" y="60"/>
+    </g>
+    <g transform="translate(64 52)">
+      <path fill="url(#drop)" d="M49 0C39 24 3 49 3 78a46 46 0 0 0 92 0C95 50 62 26 49 0Z"/>
+      <path d="M23 79v6m13-19v32m13-47v52m13-34v25m13-17v7" fill="none" stroke="#102643" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g font-family="Inter, Segoe UI, Arial, sans-serif">
+      <text x="196" y="125" fill="#f5fbff" font-size="80" font-weight="700" letter-spacing="-3">LuckyDive</text>
+      <text x="201" y="171" fill="#b2c9e2" font-size="27" letter-spacing=".3">One agent. Many ways in.</text>
+    </g>
+    <g transform="translate(992 116)" fill="none" stroke="#67e6cd">
+      <circle r="174" opacity=".1"/><circle r="138" opacity=".15"/>
+      <circle r="103" opacity=".23"/><circle r="70" opacity=".42" stroke-width="1.5"/>
+      <circle r="40" opacity=".8" stroke-width="2"/>
+      <circle r="18" fill="#77f2d2"/>
+      <circle cx="0" cy="-103" r="4" fill="#84e7d4"/>
+    </g>
+    <path d="M642 114v4m17-12v20m17-32v44m17-29v14m17-49v84m17-65v46m17-83v120m17-84v48m17-36v24m17-55v86m17-102v118m17-92v66m17-48v30m17-20v10m17-18v26m17-16v6m17-8v10m17-5h61" fill="none" stroke="url(#tide)" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -27,8 +27,9 @@ if ($OskCloseRequestPath -and (-not $CheckOsk -or (Test-Path -LiteralPath $OskCl
 }
 $profilePath = Join-Path $env:LOCALAPPDATA 'Lucky\TouchInput\settings.ini'
 $legacyPath = Join-Path $env:LOCALAPPDATA 'LuckyTouchKeyboard\settings.ini'
-if ((Test-Path -LiteralPath $profilePath) -or (Test-Path -LiteralPath $legacyPath)) {
-    throw 'Run expanded UI acceptance in a disposable Windows account without existing keyboard settings.'
+$phrasePath = Join-Path $env:LOCALAPPDATA 'LuckyDive\phrases.txt'
+if ((Test-Path -LiteralPath $profilePath) -or (Test-Path -LiteralPath $legacyPath) -or (Test-Path -LiteralPath $phrasePath)) {
+    throw 'Run expanded UI acceptance in a disposable Windows account without existing keyboard settings or phrases.'
 }
 
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Windows.Forms, System.Drawing
@@ -263,6 +264,24 @@ try {
         [System.Windows.Automation.TreeScope]::Descendants, $editCondition)
     if ($null -eq $editor) { throw 'The probe editor was not exposed through UI Automation.' }
     $editor.SetFocus()
+    # Fresh users see only a dock. Neither this nor the default floating keyboard can move the editor.
+    $initial = New-Object LuckyTouchInputAcceptanceNative+RECT
+    $untouched = New-Object LuckyTouchInputAcceptanceNative+RECT
+    [LuckyTouchInputAcceptanceNative]::GetWindowRect($appHwnd, [ref]$initial) | Out-Null
+    [LuckyTouchInputAcceptanceNative]::GetWindowRect($probeHwnd, [ref]$untouched) | Out-Null
+    Assert-Check 'startup_compact' ($initial.Height -lt 250 -and $untouched.Height -eq $beforeRect.Height)
+    Click-KeyboardButton '短语'
+    Click-KeyboardButton '返回'
+    Click-KeyboardButton '短语'
+    Click-KeyboardButton '先看方案'
+    Assert-Check 'phrase_inserted_once_without_enter' ((Read-EditorText) -ceq '请先给我一个可执行的方案，等我确认后再动手。' -and
+        $probeRoot.Current.Name -match 'EnterCount=0$' -and [LuckyTouchInputAcceptanceNative]::GetForegroundWindow() -eq $probeHwnd)
+    $editor.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('')
+    $editor.SetFocus()
+    Click-KeyboardButton '键盘'
+    [LuckyTouchInputAcceptanceNative]::GetWindowRect($probeHwnd, [ref]$untouched) | Out-Null
+    Assert-Check 'startup_no_resize' ($untouched.Height -eq $beforeRect.Height -and $untouched.Top -eq $beforeRect.Top)
+    Click-KeyboardButton '自由悬浮'
     # This phase asserts committed ASCII text, not an IME's uncommitted composition.
     $englishLayout = [LuckyTouchInputAcceptanceNative]::LoadKeyboardLayout('00000409', 0)
     [LuckyTouchInputAcceptanceNative]::PostMessage($probeHwnd, 0x0050, [IntPtr]::Zero, $englishLayout) | Out-Null
@@ -354,7 +373,7 @@ try {
     Click-KeyboardButton '回车'
     [LuckyTouchInputAcceptanceNative]::GetWindowRect($appHwnd, [ref]$sample) | Out-Null
     Assert-Check 'explicit_enter_collapse' ($sample.Height -lt $keyboardRect.Height)
-    Click-KeyboardButton '⌨  打开键盘'
+    Click-KeyboardButton '键盘'
     Click-KeyboardButton '设置'
     Click-KeyboardButton '回车：收起'
     Click-KeyboardButton '系统键盘：让位'
@@ -363,11 +382,10 @@ try {
     Assert-Check 'suppression_opt_in' ((Get-RegistryState 'TouchKeyboardTapInvoke') -eq '0')
     Click-KeyboardButton '数字'
     Click-KeyboardButton '—'
-    Click-KeyboardButton '—'
     Assert-Check 'collapsed_releases_native_lease' (-not (Test-Path -LiteralPath $leasePath))
     Assert-Check 'collapsed_restores_native_settings' ($beforeTap -eq (Get-RegistryState 'TouchKeyboardTapInvoke') -and
         $beforeDesktop -eq (Get-RegistryState 'EnableDesktopModeAutoInvoke'))
-    Click-KeyboardButton '⌨  打开键盘'
+    Click-KeyboardButton '键盘'
     Assert-Check 'expanded_reacquires_native_lease' (Test-Path -LiteralPath $leasePath)
     Click-KeyboardButton '设置'
     Click-KeyboardButton '系统键盘：互斥'
@@ -382,10 +400,7 @@ try {
     Assert-Check 'ten_numbers_restored' ($digitCount -eq 10)
     Click-KeyboardButton '—'
     [LuckyTouchInputAcceptanceNative]::GetWindowRect($appHwnd, [ref]$sample) | Out-Null
-    Assert-Check 'single_collapse_tap_is_safe' ($sample.Height -eq $keyboardRect.Height)
-    Click-KeyboardButton '—'
-    [LuckyTouchInputAcceptanceNative]::GetWindowRect($appHwnd, [ref]$sample) | Out-Null
-    Assert-Check 'double_collapse_tap' ($sample.Height -lt $keyboardRect.Height)
+    Assert-Check 'single_tap_returns_to_dock' ($sample.Height -lt $keyboardRect.Height)
     $second = Start-Process -FilePath $appPath -PassThru
     $second.WaitForExit(3000) | Out-Null
     Start-Sleep -Milliseconds 400
@@ -529,7 +544,7 @@ try {
     $leasePath = Join-Path $env:LOCALAPPDATA 'Lucky\TouchInput\native-keyboard-lease.ini'
     # Deliberately crash only our fixture process to prove next-launch registry recovery.
     $configurationText = Get-Content -LiteralPath $profilePath -Raw
-    [IO.File]::WriteAllText($profilePath, $configurationText.Replace('SuppressNativeKeyboard=False', 'SuppressNativeKeyboard=True'))
+    [IO.File]::WriteAllText($profilePath, $configurationText.Replace('SuppressNativeKeyboard=False', 'SuppressNativeKeyboard=True').Replace('StartCompact=True','StartCompact=False'))
     $recoveryApp = Start-Process -FilePath $appPath -PassThru
     $recoveryHwnd = Get-VisibleWindow $recoveryApp
     Assert-Check 'crash_fixture_has_lease' (Test-Path -LiteralPath $leasePath)

@@ -28,8 +28,6 @@ namespace Lucky.TouchInput
             hookThread = new Thread(RunWinEventLoop) { IsBackground = true,
                 Name = "LuckyTouchInput.NativeGuard" };
             hookThread.SetApartmentState(ApartmentState.STA);
-            hookThread.Start();
-            hookReady.WaitOne(1000);
         }
 
         internal bool Apply(bool suppress)
@@ -38,6 +36,12 @@ namespace Lucky.TouchInput
             if (!suppress) suppressing = false; // Stop hooks even if settings restoration fails.
             if (suppress && suppressing || !suppress && !lease.Owned) return true;
             if (DateTime.UtcNow < retryAfterUtc) return false;
+            // Do not monitor global window events until the user opts into suppression.
+            if (suppress && (hookThread.ThreadState & ThreadState.Unstarted) != 0)
+            {
+                hookThread.Start();
+                hookReady.WaitOne(1000);
+            }
             bool success = suppress ? lease.Acquire() : lease.Release();
             if (success)
             {

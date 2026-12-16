@@ -1,5 +1,17 @@
 # Validation
 
+## Touch 0.2.0-alpha.1 — 2026-12-17
+
+- .NET 10 Release build: no warnings or errors. **424 checks passed** on Windows.
+- New coverage: dock, keyboard and hidden tray startup; the hidden form remains discoverable;
+  switching between the keyboard and dock; explicit hide and restore; saved side and mode.
+- Measured both edges of 480×800 and negative-origin 1280×752 work areas at 96, 144 and 192 DPI.
+  Inspected renders of the dock and the four-phrase row. Exercised the real controls with
+  synthetic clicks and an in-memory text recipient, including a changed custom file and invalid rows.
+- The full interactive VM suite has been extended for the new startup and draft flow. It has
+  **not been run for this release**. Live input in other applications, touch hardware, remote
+  clients and the native keyboard handoff remain to be checked on this build.
+
 ## 0.1.0-alpha.1 — 2026-09-08
 
 ### Automated checks

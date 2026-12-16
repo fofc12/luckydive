@@ -27,13 +27,14 @@
 
 1. 展开设备并连接 Windows 主机。如果当前 UU 客户端提供“超级屏”，选择适合当前屏幕比例
    的桌面画面。先让远程画面尺寸稳定，再调整键盘；不需要照抄照片的尺寸。
-2. 在 Windows 上打开 Codex 和 Lucky Touch Input，先点 Codex 输入框，再切到“固定应用”。
-   如果需要在多个编辑器之间切换，可以改用“跟随前台”。
+2. 在 Windows 上打开 Codex 和 Lucky Touch Input，先点 Codex 输入框。只想补一句话时点轻条的
+   “短语”。要像图里那样上下分区，点“键盘”，再点模式按钮从“自由悬浮”切到“跟随前台”，
+   需要专注 Codex 时再切到“固定应用”。
 3. 在键盘设置中保留“回车常驻”，按实际手感调整高度。检查输入框、最后一行内容和任务栏
    是否都能看到，再试一次输入、回车和滚动。图中的候选按钮由当前 Windows 输入法决定是否响应。
 4. 使用此方案时，输入由远程桌面上的 Lucky Touch Input 完成，不必同时唤起手机自身的键盘。
-   若手机键盘已经出现，先收起它再试。Windows 原生键盘先不启用抑制；alpha.1 的默认策略
-   为自动让位，并提供实验性的互斥，详见 [README](../README.zh-CN.md#常用布局与系统键盘互斥)。
+   若手机键盘已经出现，先收起它再试。Windows 原生键盘默认自动让位，详见
+   [系统键盘设置](TOUCH.zh-CN.md#常用布局与系统键盘互斥)。
 
 ## 适用边界
 
@@ -70,12 +71,13 @@ toggle, client version, or streaming resolution.
 
 1. Unfold the device and connect to Windows. If the installed UU client offers Super Screen, choose
    a desktop canvas suited to the device before adjusting the keyboard.
-2. Open both Windows applications, focus the Codex composer, then select **Pinned application**
-   (`固定应用`). Use **Follow foreground** to work across multiple editors.
+2. Open both Windows apps and focus the Codex composer. Tap **短语** for a short draft. For the
+   split view in the photo, tap **键盘**, then switch from Floating to **Follow foreground**.
+   Tap the mode button again to pin Codex (`固定应用`).
 3. Keep Enter set to stay open, adjust keyboard height, and check that the composer, last line, and
    taskbar are visible. Try typing, Enter, and scrolling. Candidate paging depends on the Windows IME.
 4. Tap Lucky Touch Input in the streamed desktop rather than opening the phone's own keyboard.
-   Start with Windows keyboard suppression off; consult the [README](../README.md#troubleshooting)
+   Start with Windows keyboard suppression off; consult the [guide](TOUCH.md#troubleshooting)
    if the native keyboard repeatedly overlaps.
 
 UU owns the connection and canvas; Lucky Touch Input owns host-side keys and window avoidance.

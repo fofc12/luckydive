@@ -1,193 +1,81 @@
-# Lucky Touch Input
+# ![LuckyDive · One agent. Many ways in.](assets/luckydive.svg)
 
-**Touch** is LuckyDive’s standalone Windows keyboard. Edit prompts and use shortcuts on a tablet or from a phone connected to your PC. For Mandarin voice input in DSH, see [Dive](https://github.com/fofc12/luckydive/tree/main). Dive requires DSH Desktop. Touch runs without it.
+[简体中文](README.zh-CN.md) · [Home](https://github.com/fofc12/luckydive/tree/main) · [Dive](https://github.com/fofc12/luckydive/tree/main#dive) · **Touch** · [Feedback](https://github.com/fofc12/luckydive/issues)
 
-[简体中文](README.zh-CN.md) · [Download Touch · Windows x64](https://github.com/fofc12/luckydive/releases/tag/v0.1.0-alpha.1) · [Report a problem](https://github.com/fofc12/luckydive/issues)
+> **How can we make it easier and more natural for people to communicate with AI agents in different situations?**
+>
+> 在不同场景下，怎样让人更自然、更方便地与 AI 智能体交流？
 
-Run Touch on the Windows host. Choose Standard, Phone large keys or Everyday. For remote use, connect with your own remote desktop client first.
+| On Windows 11 x64 | Choose | Download |
+| --- | --- | --- |
+| Dictate in Mandarin, then edit before sending | [**Dive**](https://github.com/fofc12/luckydive/tree/main#dive) · requires DSH Desktop | [Voice plugin ↗](https://github.com/fofc12/luckydive/releases/tag/dive-v0.3.0-alpha.1) |
+| Edit prompts on a tablet or remote PC | [**Touch**](#touch) · standalone | [Touch keyboard ↗](https://github.com/fofc12/luckydive/releases/tag/touch-v0.2.0-alpha.1) |
+
+## Touch
+
+**Lucky Touch Input** is a standalone touch keyboard. Extract the [Touch portable ZIP](https://github.com/fofc12/luckydive/releases/tag/touch-v0.2.0-alpha.1) and run `LuckyTouchInput.exe` on the Windows host. The runtime is included. No DSH, account or administrator rights required.
+
+Tap the destination first. The small dock on the right expands into a row when you tap **短语**. Both views below are rendered from the actual controls. The interface is in Simplified Chinese.
+
+<img src="assets/touch-dock.png" alt="Touch dock: phrases, keyboard, hide" width="184">　<img src="assets/touch-phrases.png" alt="Touch phrase row: plan first, continue, check, summarize, back" width="500">
+
+**One prompt, two ways in.** Say “短语，先看方案” in Dive or tap **短语 → 先看方案** in Touch. Install either one independently.
+
+> 请先给我一个可执行的方案，等我确认后再动手。
+>
+> *Show me a plan I can follow. Wait for my approval before starting.*
+
+Both leave you an editable Chinese draft. Neither presses Send.
+
+<details>
+<summary>Customize the four phrases</summary>
+
+The defaults are **先看方案** (plan first), **继续** (continue), **查遗漏** (check for gaps) and **做总结** (summarize). Right-click the Touch tray icon → **编辑短语…**, or run `pwsh -File .\setup.ps1 -EditPhrases` in your Dive folder. Either opens the same local file in Notepad.
+
+```text
+先看方案=请先给我一个可执行的方案，等我确认后再动手。
+做复盘=请总结这次尝试中有效的方法、遇到的问题和下一步。
+```
+
+Save as UTF-8, one `name=text` per line. The first four distinct valid names win. Use 1–6 letters, Chinese characters or digits and a single line of up to 500 UTF-16 units. Reopen the row or dictate again to reload. Saying “继续” without the prefix stays ordinary dictation.
+
+`%LOCALAPPDATA%\LuckyDive\phrases.txt` is plain text. Keep secrets out. A missing, oversized (>16 KiB) or empty file uses the built-ins.
+
+</details>
+
+### Keep your screen clear
+
+- **Edit**: tap 键盘 for the keyboard and `—` once to collapse. A fresh install floats without resizing other apps. Upgrades keep your existing mode and layout.
+- **Hide**: tap 隐藏 to park in the tray. Click the icon to restore the dock. Double-click it or relaunch the EXE for the keyboard. Tap `×` to quit.
+- **Occasional use**: right-click the tray icon → **启动时 → 仅驻留托盘** for tray-only startup. Choose 轻条靠左 to move the dock to the left.
+- **Long sessions**: switch to 跟随前台 (follow) or 固定应用 (pin) to make room for the keyboard. Settings offer Standard, Phone and Everyday layouts. Windows keyboards take priority by default.
+
+The portable build is unsigned. Compare its SHA-256 with the release download. Exit Touch before upgrading. Key handling, snippets and preferences stay local to the Windows host.
+
+[Layouts, shortcuts and updates](docs/TOUCH.md) · [Foldable setup](docs/FOLDABLE-UU.md#english) · [Privacy](docs/PRIVACY.md) · [Validation](docs/VALIDATION.md) · [Contributing](CONTRIBUTING.md)
+
+### Touch on a foldable
+
+<img src="assets/foldable-uu-codex.png" width="508" alt="Foldable running a remote Windows session via UU, with Codex above Touch and the taskbar. Private chat replaced using AI.">
+
+An early photo of the full keyboard in use. The private title and chat were replaced using AI.
+
+<details>
+<summary>See the main keyboard, Everyday layout and Windows 11 screenshot</summary>
+
+**Main keyboard**
 
 ![Lucky Touch Input main keyboard](assets/lucky-touch-input-main.png)
 
-## Why
+**Everyday layout · WinForms control render**
 
-Phone and tablet remote-control clients often make the Windows touch keyboard hard to summon,
-cover the active editor, or move the desktop unpredictably. Windows tablets can have the same
-problem when the standard keyboard is too dense. Lucky Touch Input provides large, persistent keys
-and a predictable window-avoidance layer on the Windows host.
+![Staggered rows, Ctrl and arrow keys](assets/lucky-touch-input-everyday.png)
 
-## 0.1 alpha features
+**Windows 11 · Touch 0.1.0-alpha.1**
 
-- No-activation, always-on-top touch panel: tapping a key does not intentionally steal editor focus.
-- Follow-foreground, pinned-application, and floating modes.
-- Responsive geometry for phones, tablets, foldables, DPI scaling, and multiple monitors.
-- Standard QWERTY rows, persistent numbers, Shift, Backspace, Enter, candidate paging, and scrolling.
-- Volatile session snippets and visible prompt insertion; neither submits text automatically.
-- Optional Microsoft Pinyin full/double-pinyin switch.
-- Optional Windows touch-keyboard suppression with recovery after an abnormal exit.
-- Per-user startup toggle and a tray-menu recovery path.
-- No network, telemetry, account, updater, or third-party NuGet dependency beyond .NET/WinForms.
+![Windows 11 acceptance at 1280×752](assets/lucky-touch-input-clean-win11-alpha1.png)
 
-## Requirements
-
-- Windows 11 x64
-- .NET 10 Desktop Runtime when using a framework-dependent build
-- No administrator privileges
-
-The ZIP is self-contained: extract and run, with no separate .NET installation. The initial release
-is unsigned. Verify the source and SHA-256 if Windows flags it; do not disable security protection.
-ARM64 packages are not provided yet.
-
-## Quick start
-
-1. Extract the portable x64 package and run `LuckyTouchInput.exe`.
-2. Focus the editor or text field you want to type into. The panel follows that foreground window
-   and leaves a small seam above itself.
-3. Use the mode button to cycle through **Follow foreground**, **Pinned application**, and
-   **Floating**. Open **Settings** to adjust height, left seam, Enter behaviour, startup, and
-   coexistence with the Windows touch keyboard.
-4. Tap `—` twice within two seconds to collapse safely. Double-click the tray icon, or use its
-   **Show keyboard** menu item, to restore the panel. Use `×` or the tray menu to exit.
-   Starting the EXE again restores the existing instance instead of adding another keyboard.
-
-Start with **Follow foreground**, Enter set to stay open, and the default **Yield** policy.
-The first alpha called its native policy coexist/suppress; alpha.1 uses yield/mutual exclusion.
-
-## In use: a foldable, UU Super Screen, and Codex
-
-With the foldable unfolded, NetEase UU streams the Windows desktop: Codex occupies the upper
-area, Lucky Touch Input runs below it on the Windows host, and the taskbar remains beneath the
-keyboard. UU handles the connection and desktop image; Lucky Touch Input handles host-side keys
-and window avoidance. No Codex plugin is needed.
-
-![Foldable example: Codex above Lucky Touch Input and the taskbar; AI-replaced conversation](assets/foldable-uu-codex.png)
-
-Based on an author-supplied early-alpha photo, cropped and lightly denoised with background cleanup.
-The private title and conversation were replaced with AI-generated example content. The keyboard,
-Start button, model selector, and clock retain the original photo. This is not an unmodified chat
-screenshot, the new phone large-key layout, or a latency/compatibility benchmark.
-See the [foldable setup guide](docs/FOLDABLE-UU.md) for setup, international-client scope, and image provenance.
-
-## Build and run
-
-Install the .NET 10 SDK, then:
-
-```powershell
-dotnet build LuckyTouchInput.sln -c Release
-dotnet run --project tests/LuckyTouchInput.Tests -c Release
-dotnet run --project src/LuckyTouchInput/LuckyTouchInput.csproj -c Release
-```
-
-In a disposable interactive Windows account or VM with no existing keyboard profile,
-`pwsh -File tests/Invoke-UiAcceptance.ps1` checks actual text, modes, Enter policies, settings,
-scrolling, single-instance recovery, and registry round trips. It refuses existing settings.
-Do not run the full UI acceptance on your everyday work desktop.
-
-Create a portable x64 build:
-
-```powershell
-pwsh -File scripts/Publish.ps1
-```
-
-## Modes
-
-- **Follow foreground**: target and resize the current ordinary foreground window.
-- **Pinned application**: keep targeting the process that was active when the mode was selected.
-- **Floating**: keep the keyboard visible without resizing the target.
-
-Settings are written to `%LOCALAPPDATA%\Lucky\TouchInput\settings.ini`. Enter keeps the keyboard
-open by default. Windows touch-keyboard suppression is off by default.
-
-## Everyday layout and Windows-keyboard handoff
-
-Cycle **Settings → Layout** (`设置 → 布局`) through:
-
-| Preset | Intended use and initial height |
-| --- | --- |
-| Standard | Existing controls; 42% in follow/pinned, 34% in floating mode |
-| Phone large keys | Five-button bottom row and wide, rightmost Enter; 48% (floating cap: 44%) |
-| Everyday | Desktop-style staggered rows, Tab, Ctrl, left/right arrows; 44% |
-
-Height stays adjustable; selecting a preset applies its default height. Legacy `LargeKeys` settings
-migrate without forcing existing users into a new layout. These presets do not change Windows DPI
-or resolution: a host streaming 4K cannot infer the phone's physical dimensions.
-
-![Everyday layout: actual WinForms control rendering at 1280 pixels wide](assets/lucky-touch-input-everyday.png)
-
-This is a control-layout rendering, not a phone photo or proof of successful input. Ctrl and Shift
-are one-shot: select a modifier, then a key, or tap the modifier again to cancel. Examples include
-Ctrl+A, Shift+Tab, and Shift+arrow. **Tools → Edit** (`工具 → 编辑`) adds select-all, copy, paste, cut,
-undo, redo, Home/End, and up/down arrows. Tools also retains scrolling and candidate paging.
-The collapse-on-Enter setting affects bare Enter only, not Shift/Ctrl+Enter.
-
-Change the native keyboard policy from Settings or the tray menu:
-
-| Situation | Behavior |
-| --- | --- |
-| Yield (`让位`, default) | Hide Lucky and restore the target while a Windows keyboard is detected on its monitor; do not change Windows keyboard preferences |
-| Mutual exclusion (`互斥`, experimental) | Temporarily suppress the touch keyboard only while Lucky is expanded with a valid target; release on collapse, target loss, or exit |
-| Accessibility On-Screen Keyboard / OSK | Always yield; never close OSK, change its startup, or stop Windows input services |
-
-Lucky resumes when the Windows keyboard disappears and the target is valid. Failed takeover waits
-for native dismissal instead of repeatedly fighting the same pane; tray/EXE reopening permits an
-explicit retry. Lease restoration preserves detected external preference changes; a forced kill
-leaves a lease for next-launch recovery.
-
-Modern touch panes require both window and input-pane geometry confirmation. A `TextInputHost`
-process alone is not enough to hide candidates, emoji, or voice UI. Automatic exclusion may be
-unavailable when Windows does not report a valid pane location. Use Windows touch-keyboard settings
-or yielding in that case, not service shutdown. See Microsoft's explanation of the separate
-[accessibility OSK](https://support.microsoft.com/en-us/accessibility/windows/use-the-on-screen-keyboard-osk-to-type).
-UAC, elevated input, and transient flashes over a real UU connection still require explicit testing.
-
-## Update, migrate, remove
-
-- Exit before extracting an update into the same directory. Settings survive. If the directory
-  changes, toggle startup off and on again to update the registered path.
-- On first run, existing `LuckyTouchKeyboard` prototype settings are imported only if the new profile
-  does not exist. Heights, Enter policy, and suppression choice are kept; the original is not modified.
-  Codex maps to pinned application, Remote to follow foreground, and Desktop to floating.
-- Exit the prototype and disable its login entry before upgrading. The app does not terminate other
-  keyboards or rewrite their launch scripts.
-- To remove: turn startup off, exit, and delete the extracted folder. Optionally remove the settings
-  directory above. After a forced exit during suppression, restart once and exit normally first.
-
-## Troubleshooting
-
-- Missing numbers: settings/snippets/prompts temporarily use the number row. Tap the active button,
-  now labeled `数字`, to bring it back.
-- Candidate paging: the buttons send Page Up / Page Down; the IME determines whether these page candidates.
-- Native keyboard appearing: experimental suppression handles the touch keyboard, not the separate
-  accessibility On-Screen Keyboard (`osk.exe`). It never disables Windows input services or kills OSK.
-  Lucky yields to detected OSK. After target loss it releases suppression and remains in
-  the tray without occupying the screen.
-- Unsuitable window resizing: use Floating for apps with restrictive minimum sizes, games, or dialogs.
-- Microsoft Pinyin: the shortcut refuses to overwrite an existing custom double-pinyin mapping.
-
-## Important boundaries
-
-- The active Windows IME owns text composition and candidates. Candidate buttons emit Page Up and
-  Page Down, which can be remapped by an IME.
-- `SendInput` is restricted by Windows integrity levels. Elevated targets and the UAC secure desktop
-  are unsupported.
-- Native keyboard suppression uses Windows per-user input settings and an input-pane observer. It is
-  marked experimental and should be enabled only when the standard keyboard conflicts with the app.
-- The initial UI is Chinese. English UI resources are planned after the interaction model stabilizes.
-
-See [architecture](docs/ARCHITECTURE.md), [privacy](docs/PRIVACY.md),
-[security](SECURITY.md), [runtime notices](docs/THIRD-PARTY.md), and [contributing](CONTRIBUTING.md).
-
-## Project status
-
-`0.1.0-alpha.1` passes 350 settings/layout/ownership checks and 59 offline Windows 11 interactive
-checks: committed text, modifiers, settings and modes, Enter, scrolling, single-instance recovery,
-minimization, OSK handoff in both policies, and native-settings crash recovery.
-At 1280×752 working area, the visible seam is 3 px and the taskbar is unobstructed.
-See the [measured validation scope](docs/VALIDATION.md), including what has **not** been tested.
-
-![Alpha.1 Windows 11 acceptance at 1280×752](assets/lucky-touch-input-clean-win11-alpha1.png)
-
-Real touch hardware, foldables, and remote-client combinations still need feedback. Passing a VM
-check is not proof of compatibility with every device.
+</details>
 
 ## License
 
@@ -196,7 +84,7 @@ check is not proof of compatibility with every device.
 <details>
 <summary>Author and support</summary>
 
-Author: free2ing (零西) · haoyun100@foxmail.com
+Author: free2ing (零西) · [haoyun100@foxmail.com](mailto:haoyun100@foxmail.com)
 
 If Dive or Touch has made it easier to talk to your agent, you can buy me a coffee. Thanks for helping me explore new ways to interact with AI.
 
@@ -207,4 +95,4 @@ If Dive or Touch has made it easier to talk to your agent, you can buy me a coff
 
 ---
 
-**When do you wish you had a different way to talk to your agent?** [Tell us about it →](https://github.com/fofc12/luckydive/issues)
+**When do you wish you had a different way to talk to your agent?** [Tell us about it →](https://github.com/fofc12/luckydive/issues/new?template=use_case.yml)

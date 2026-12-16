@@ -5,6 +5,17 @@ namespace Lucky.TouchInput
 {
     internal static class LayoutPolicy
     {
+        // Stay above chat composers. Work in screen coordinates, including negative origins.
+        internal static Rectangle DockBounds(Rectangle work, int dpi, int phraseCount, bool left)
+        {
+            int gap = Math.Min(12 * dpi / 96, Math.Min(work.Width, work.Height) / 10);
+            int width = Math.Min(work.Width - 2 * gap,
+                (phraseCount == 0 ? 184 : 76 + 106 * phraseCount) * dpi / 96);
+            int height = Math.Min(work.Height - 2 * gap, 56 * dpi / 96);
+            return new Rectangle(left ? work.Left + gap : work.Right - gap - width,
+                work.Top + (work.Height - height) * 2 / 3, width, height);
+        }
+
         internal static int ClampHeightPercent(KeyboardMode mode, int value)
         {
             int minimum = mode == KeyboardMode.Floating ? 24 : 28;

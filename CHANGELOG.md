@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.0-alpha.1] - 2026-12-17
+
+- Start on a small dock, with optional tray-only and full-keyboard startup. Choose the left or
+  right edge. Tap minus once to collapse. Parking stops target polling after settings are restored.
+- Float by default on fresh installs. Preserve saved modes and layouts. Start the system-keyboard
+  observer only if the user opts into suppression.
+- Insert a common request in two taps, without Enter. Edit up to four named phrases in Notepad.
+  The optional local file also works with LuckyDive · Dive. No DSH installation required.
+- Keep the same EXE, settings directory, single-instance behavior and three keyboard layouts.
+
 ## [0.1.0-alpha.1] - 2026-09-08
 
 - Add an opt-in phone large-key preset: 48% height, larger utility labels, smaller margins,

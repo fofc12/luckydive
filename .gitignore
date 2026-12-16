@@ -9,3 +9,4 @@ artifacts/
 *.log
 settings.ini
 native-keyboard-lease.ini
+phrases.txt
