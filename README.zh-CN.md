@@ -60,7 +60,13 @@ LuckyDive 有两个独立产品，按需安装，互不依赖。目前主推 Div
 
 作者：free2ing（零西） · haoyunmail@qq.com
 
+如果 Dive 或 Touch 让你和 Agent 交流时更顺手了，欢迎请我喝杯咖啡。谢谢你支持我继续探索新的输入方式。
+
 <img src="assets/support-alipay.png" alt="支付宝支持" width="120">
 <img src="assets/support-wechat.png" alt="微信支持" width="120">
 
 </details>
+
+---
+
+**你在哪个场景下，最想换一种方式和 Agent 交流？** [聊聊你的使用场景 →](https://github.com/fofc12/luckydive/issues)
