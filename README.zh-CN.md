@@ -1,18 +1,10 @@
 # Lucky Touch Input
 
-面向 Windows 平板与远控场景的自适应触控输入面板。
+**Touch** 是 LuckyDive 的独立触控键盘。在 Windows 平板上或用手机远控电脑时，可以用它修改提示词、按组合键。想在 DSH 里用普通话输入？看 [Dive](https://github.com/fofc12/luckydive/blob/main/README.zh-CN.md)。两者互不依赖。
 
-> 当前为 Alpha。Lucky Touch Input 不负责建立远程连接，也不是输入法；它运行在 Windows
-> 主机侧。可在远控客户端传回的桌面上操作，也可以在 Windows 触屏上直接用；不要求特定客户端。
+[English](README.md) · [下载 Touch · Windows x64](https://github.com/fofc12/luckydive/releases/tag/v0.1.0-alpha.1) · [反馈问题](https://github.com/fofc12/luckydive/issues)
 
-[English](README.md)
-
-`0.1.0-alpha.1` 提供“标准 / 手机大键 / 常用”三种布局，并重新整理 Windows 键盘
-让位与互斥行为。常用布局增加 Tab、单次 Ctrl、方向键与编辑面板；手机大键保留更简洁的底行。
-本预览版通过 350 项自动检查与 59 项离线 Windows 11 VM 交互检查；验收边界见下文。
-
-[下载 Windows x64 便携版](https://github.com/fofc12/LuckyTouchInput/releases/tag/v0.1.0-alpha.1) ·
-[反馈问题](https://github.com/fofc12/LuckyTouchInput/issues)
+在 Windows 主机上运行 Touch，按需选择标准、手机大键或常用布局。远控时，请先用自己的远程桌面客户端连接电脑。
 
 ![Lucky Touch Input 主键盘界面](assets/lucky-touch-input-main.png)
 

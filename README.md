@@ -1,20 +1,10 @@
 # Lucky Touch Input
 
-Adaptive on-screen keyboard and input panel for Windows tablets and remote sessions.
+**Touch** is LuckyDive’s standalone Windows keyboard. Edit prompts and use shortcuts on a tablet or from a phone connected to your PC. For Mandarin voice input in DSH, see [Dive](https://github.com/fofc12/luckydive/tree/main). Neither product requires the other.
 
-> Alpha software. Lucky Touch Input does not create a remote connection and is not an input method.
-> It runs on the Windows host, through a remote desktop or directly on a Windows touchscreen.
-> No particular remote client is required; compatibility is not a client certification.
+[简体中文](README.zh-CN.md) · [Download Touch · Windows x64](https://github.com/fofc12/luckydive/releases/tag/v0.1.0-alpha.1) · [Report a problem](https://github.com/fofc12/luckydive/issues)
 
-[简体中文](README.zh-CN.md)
-
-`0.1.0-alpha.1` adds Standard / Phone large keys / Everyday layouts and revised
-Windows-keyboard handoff. Everyday adds Tab, one-shot Ctrl, cursor keys, and an editing panel;
-Phone large keys keeps the simpler bottom row. This prerelease passes 350 automated checks and
-59 interactive checks in an offline Windows 11 VM. Validation limits are described below.
-
-[Download Windows x64](https://github.com/fofc12/LuckyTouchInput/releases/tag/v0.1.0-alpha.1) ·
-[Report a problem](https://github.com/fofc12/LuckyTouchInput/issues)
+Run Touch on the Windows host. Choose Standard, Phone large keys or Everyday. For remote use, connect with your own remote desktop client first.
 
 ![Lucky Touch Input main keyboard](assets/lucky-touch-input-main.png)
 
