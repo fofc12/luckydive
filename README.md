@@ -198,7 +198,13 @@ check is not proof of compatibility with every device.
 
 Author: free2ing (零西) · haoyunmail@qq.com
 
+If Dive or Touch has made it easier to talk to your agent, you can buy me a coffee. Thanks for helping me explore new ways to interact with AI.
+
 <img src="assets/support-alipay.png" alt="Support via Alipay" width="120">
 <img src="assets/support-wechat.png" alt="Support via WeChat" width="120">
 
 </details>
+
+---
+
+**When do you wish you had a different way to talk to your agent?** [Tell us about it →](https://github.com/fofc12/luckydive/issues)
